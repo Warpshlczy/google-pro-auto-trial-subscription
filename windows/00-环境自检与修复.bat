@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-cd /d "%~dp0"
+cd /d "%~dp0.."
 title Environment check and fix
 
 set "PY="
@@ -33,6 +33,6 @@ echo.
 %PY% "pro_trials.py" --env --fix
 echo.
 echo ------------------------------------------------------------
-echo   If it says "environment OK", run 开通Pro试用叠加.bat
+echo   If it says "environment OK", run windows\03-开通Pro试用叠加.bat
 echo ------------------------------------------------------------
 pause

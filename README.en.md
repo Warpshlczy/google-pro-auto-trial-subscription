@@ -125,7 +125,7 @@ python3 pro_trials.py
 
 **Verify**: Google One shows `Current plan: Google AI Pro (5 TB)` + `Member since`.
 
-Full step-by-step: **[开通流程.md](开通流程.md)** (Chinese, detailed).
+Full step-by-step: **[docs/开通流程.md](docs/开通流程.md)** (Chinese, detailed).
 
 ---
 
@@ -198,15 +198,24 @@ the subscription lives on the Google account, instance recycling is harmless
 GoogleProTrial/
 ├── README.md                ← 简体中文 (main doc)
 ├── README.en.md             ← English (this file)
-├── 开通流程.md               ← full Chinese step-by-step
+├── LICENSE                  ← MIT
+├── docs/
+│   ├── 开通流程.md           ← full Chinese step-by-step
+│   └── 使用说明.md           ← Windows one-click usage notes
+├── windows/
+│   ├── 00-环境自检与修复.bat
+│   ├── 01-一键安装环境.bat
+│   ├── 02-只扫描不开单.bat
+│   └── 03-开通Pro试用叠加.bat
 ├── pro_trials.py            ← scanner + checkout launcher
 ├── vmos_cloud.py            ← cloud phone API client (root/ADB/tunnel)
+├── setup_env.py             ← adb / frida auto-installer
+├── requirements.txt         ← frida==16.5.9 + PyYAML
 ├── _plan_a_lib/             ← envcheck + billing module (module_910.apk)
-├── skill/
-│   ├── SKILL.md             ← agent skill definition
-│   ├── config.example.yaml  ← pre-config template
-│   └── auto_run.py          ← one-shot automated driver
-└── *.bat                    ← Windows one-click wrappers
+└── skill/
+    ├── SKILL.md             ← agent skill definition
+    ├── config.example.yaml  ← pre-config template
+    └── auto_run.py          ← one-shot automated driver
 ```
 
 ---

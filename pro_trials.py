@@ -541,7 +541,7 @@ def main():
         check_python()
         if not frida_version():
             bad("没装 frida")
-            note("先跑 01_环境自检与修复.bat 或在 env 模式加 --fix")
+            note("先跑 windows/00-环境自检与修复.bat 或在 env 模式加 --fix")
             return 1
         if not check_module():
             return 1

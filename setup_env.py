@@ -4,9 +4,9 @@
   1. 检查 Python 版本
   2. 安装 frida 16.5.9（脚本注入必需；17.x 移除了 Java bridge，不能用）
   3. 找 adb：环境变量 → PATH → MuMu 自带 → 都没有就自动下载 platform-tools
-  4. 连接模拟器并跑 pro0.py --check 自检
+  4. 连接模拟器并跑 pro_trials.py --env 自检
 
-用法：双击 一键安装环境.bat，或 python setup_env.py
+用法：双击 windows/01-一键安装环境.bat，或 python setup_env.py
 """
 import os
 import platform
@@ -140,11 +140,11 @@ def connect_emulator(adb):
 
 
 def run_check(adb, serial):
-    step("运行环境自检（pro0.py --check）")
+    step("运行环境自检（pro_trials.py --env）")
     env = dict(os.environ)
     env["ADB_PATH"] = adb
     env["PYTHONIOENCODING"] = "utf-8"
-    r = subprocess.run([sys.executable, "pro0.py", "--check"], cwd=str(BASE),
+    r = subprocess.run([sys.executable, "pro_trials.py", "--env"], cwd=str(BASE),
                        env=env, capture_output=True, encoding="utf-8", errors="ignore")
     print(r.stdout.strip() or r.stderr.strip())
     return r.returncode == 0
@@ -163,7 +163,7 @@ def main():
         good = run_check(adb, serial)
         print("\n" + "=" * 60)
         if good:
-            print("  ✅ 环境就绪，可以双击「21_Pro_免费18个月_一步到位.bat」开始下单")
+            print("  ✅ 环境就绪，可以双击「windows\\03-开通Pro试用叠加.bat」开始下单")
         else:
             print("  ⚠️  自检未全绿，看上面的提示处理（多半是 Play 商店没起来）")
         print("=" * 60)

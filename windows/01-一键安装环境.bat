@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 title One-click environment setup
-cd /d "%~dp0"
+cd /d "%~dp0.."
 set PYTHONIOENCODING=utf-8
 set PYTHONUTF8=1
 
@@ -50,7 +50,7 @@ echo.
 echo ============================================================
 echo   ENVIRONMENT READY
 echo ============================================================
-echo   Next step: double-click the bat whose name starts with 21_
+echo   Next step: double-click windows\03-开通Pro试用叠加.bat
 echo.
 echo   To only re-run the self check later, run this file with:
 echo     check
@@ -65,11 +65,11 @@ echo ============================================================
 echo   SETUP FAILED
 echo ============================================================
 echo   Common causes:
-echo     1. MuMu ROOT not enabled           - see INSTALL.md image 1
-echo     2. MuMu ADB not enabled            - see INSTALL.md image 2
+echo     1. MuMu ROOT not enabled           - see docs\使用说明.md
+echo     2. MuMu ADB not enabled            - see docs\使用说明.md
 echo     3. MuMu not running / wrong port   - start it, or use --serial
 echo     4. Network blocked frida download  - retry on another network
-echo     5. Play Store / Google One missing - see INSTALL.md image 3
+echo     5. Play Store / Google One missing - docs\使用说明.md
 echo.
 pause
 exit /b 1
@@ -77,7 +77,7 @@ exit /b 1
 :CHECKONLY
 echo [check mode] environment only, no install
 echo.
-%PY% pro0.py --check
+%PY% pro_trials.py --env
 echo.
 pause
 exit /b 0

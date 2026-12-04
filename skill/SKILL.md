@@ -80,6 +80,6 @@ python3 skill/auto_run.py --scan-only          # 只扫不下单
 
 ## 参考
 
-- 完整中文流程：`开通流程.md`
+- 完整中文流程：`docs/开通流程.md`
 - 扫描/下单实现：`pro_trials.py`
 - 云手机 API：`vmos_cloud.py`

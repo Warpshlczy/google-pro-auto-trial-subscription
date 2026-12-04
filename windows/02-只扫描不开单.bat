@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-cd /d "%~dp0"
+cd /d "%~dp0.."
 title Scan free Pro trials only
 set "PY="
 for %%P in (py.exe) do if not defined PY if exist "%%~$PATH:P" set "PY=py -3"

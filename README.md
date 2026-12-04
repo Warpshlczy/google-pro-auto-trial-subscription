@@ -121,7 +121,7 @@ python3 pro_trials.py
 
 **核验**：Google One 首页出现 `Current plan: Google AI Pro (5 TB)` 与 `Member since`。
 
-完整中文流程见 **[开通流程.md](开通流程.md)**。
+完整中文流程见 **[docs/开通流程.md](docs/开通流程.md)**。
 
 ---
 
@@ -192,15 +192,24 @@ python3 pro_trials.py
 GoogleProTrial/
 ├── README.md                ← 简体中文（本文件，主文档）
 ├── README.en.md             ← English
-├── 开通流程.md               ← 完整中文分步流程
+├── LICENSE                  ← MIT
+├── docs/
+│   ├── 开通流程.md           ← 完整中文分步流程（成本 / 云手机 / 排错）
+│   └── 使用说明.md           ← Windows 一键脚本使用说明（原包文档）
+├── windows/
+│   ├── 00-环境自检与修复.bat
+│   ├── 01-一键安装环境.bat
+│   ├── 02-只扫描不开单.bat
+│   └── 03-开通Pro试用叠加.bat
 ├── pro_trials.py            ← 扫描 + 拉起收银台
 ├── vmos_cloud.py            ← 云手机 API 客户端（ROOT / ADB / 隧道）
+├── setup_env.py             ← adb / frida 自动安装
+├── requirements.txt         ← frida==16.5.9 + PyYAML
 ├── _plan_a_lib/             ← 环境自检 + 计费模块（module_910.apk）
-├── skill/
-│   ├── SKILL.md             ← Agent 技能定义
-│   ├── config.example.yaml  ← 预配置模板
-│   └── auto_run.py          ← 一键自动驱动
-└── *.bat                    ← Windows 一键脚本
+└── skill/
+    ├── SKILL.md             ← Agent 技能定义
+    ├── config.example.yaml  ← 预配置模板
+    └── auto_run.py          ← 一键自动驱动
 ```
 
 ---
