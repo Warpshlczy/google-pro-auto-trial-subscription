@@ -29,9 +29,11 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 # 候选 SKU 清单
 # ---------------------------------------------------------------------------
-# 「15 个月」的 Pro 试用已知会失败（拉起时被 Play 拒绝），直接不进候选。
-# 如果某个 SKU 查出来的时长正好是 15 个月，scan 阶段还会再剔一次。
+# 「15 个月」的 Pro 试用已知会失败（拉起时被 Play 拒绝），且该档不授予
+# Antigravity（反重力）访问权限，直接不进候选。
+# 需要强行测试时用 --allow-15m，仍会在扫描结果里标出风险。
 EXCLUDED_MONTHS = 15.0
+ALLOW_15M = False
 
 CANDIDATE_SKUS = [
     "g1.2tb.ai.18months_eft",
@@ -42,6 +44,7 @@ CANDIDATE_SKUS = [
     "g1.2tb.ai.3months_eft",
     "g1.2tb.ai.2months_eft",
     "g1.2tb.ai.1month_eft",
+    "g1.2tb.ai.15months_eft",
     "g1.2tb.ai.subs_variant",
     "g1.5tb.ai.12months_eft",
     "g1.5tb.ai.6months_eft",
@@ -424,7 +427,7 @@ def load_bridge(serial):
 # ---------------------------------------------------------------------------
 # 扫描
 # ---------------------------------------------------------------------------
-def scan_trials(bridge, candidates):
+def scan_trials(bridge, candidates, allow_15m=False):
     print("[1/3] 查询 %d 个候选 SKU ..." % len(candidates))
     try:
         offers = bridge.query(candidates)
@@ -457,16 +460,21 @@ def scan_trials(bridge, candidates):
         seen.add(prod)
         item = {"product": prod, "offerId": row.get("id") or "(base)",
                 "token": token, "period": h.get("period"), "months": months}
-        if abs(months - EXCLUDED_MONTHS) < 0.01:
+        if abs(months - EXCLUDED_MONTHS) < 0.01 and not allow_15m:
+            item["warn"] = "不授予 Antigravity 权限"
             skipped.append(item)
             continue
+        if abs(months - EXCLUDED_MONTHS) < 0.01:
+            item["warn"] = "15 个月档：不授予 Antigravity 权限"
         trials.append(item)
 
     trials.sort(key=lambda x: x["months"])
     if skipped:
-        print("      已剔除 %d 个 15 个月档（该档拉起收银台会失败）：" % len(skipped))
+        print("      已剔除 %d 个 15 个月档（拉起收银台会失败，且不授予 Antigravity 权限）："
+              % len(skipped))
         for s in skipped:
             print("        - %s" % s["product"])
+        print("        如需强行下单：python pro_trials.py --allow-15m")
     return trials
 
 
@@ -478,8 +486,9 @@ def print_trials(trials):
     print("      %-3s %-32s %-16s %s" % ("#", "SKU", "Offer", "时长"))
     print("      " + "-" * 70)
     for i, t in enumerate(trials, 1):
-        print("      %-3d %-32s %-16s %s"
-              % (i, t["product"], t["offerId"], months_label(t["months"])))
+        warn = ("  ⚠ " + t["warn"]) if t.get("warn") else ""
+        print("      %-3d %-32s %-16s %s%s"
+              % (i, t["product"], t["offerId"], months_label(t["months"]), warn))
     print("      " + "-" * 70)
     print("      共 %d 份，最长 %s，最短 %s"
           % (len(trials), months_label(trials[-1]["months"]),
@@ -511,7 +520,7 @@ def launch_stack(bridge, trials):
 # 入口
 # ---------------------------------------------------------------------------
 def main():
-    global ADB
+    global ADB, ALLOW_15M
     ap = argparse.ArgumentParser(description="Pro 试用叠加开通")
     ap.add_argument("--serial", default=None)
     ap.add_argument("--scan", action="store_true")
@@ -519,7 +528,10 @@ def main():
     ap.add_argument("--fix", action="store_true", help="环境自检时自动安装缺失依赖")
     ap.add_argument("--list-devices", action="store_true")
     ap.add_argument("--skus", default=None)
+    ap.add_argument("--allow-15m", action="store_true",
+                    help="强行把 15 个月档塞进收银台（该档不授予 Antigravity 权限）")
     args = ap.parse_args()
+    ALLOW_15M = args.allow_15m
 
     if args.list_devices:
         find_adb()
@@ -571,7 +583,7 @@ def main():
     M = load_bridge(serial)
     try:
         with M.FridaBridge() as bridge:
-            trials = scan_trials(bridge, candidates)
+            trials = scan_trials(bridge, candidates, ALLOW_15M)
             if trials is None:
                 return 1
             print_trials(trials)

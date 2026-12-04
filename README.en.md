@@ -21,7 +21,7 @@
 |---|
 | Scans 18 candidate SKUs on your Play account |
 | Keeps only those with a free trial |
-| Drops the 15-month tier (always fails at checkout) |
+| Drops the 15-month tier (no Antigravity entitlement, always fails at checkout) |
 | Sorts by duration, longest last |
 | Opens **one** Play checkout with all of them |
 | You tap Subscribe twice, done |
