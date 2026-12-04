@@ -7,10 +7,6 @@
 ![当日](https://img.shields.io/badge/%E5%BD%93%E6%97%A5%E6%89%A3%E6%AC%BE-%C2%A50-orange)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-<p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-ff6a3d?style=for-the-badge" alt="简体中文"></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-2f81f7?style=for-the-badge" alt="English"></a>
-</p>
 
 <p align="center">
   <b>简体中文</b> · <a href="README.en.md">English</a>
