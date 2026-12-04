@@ -1,4 +1,4 @@
-# Google AI Pro Trial Stacker
+# Google AI Pro Auto Trial Subscription
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-13-3DDC84?logo=android&logoColor=white)
@@ -6,11 +6,6 @@
 ![Trial](https://img.shields.io/badge/Trial-12%20%7C%2015%20%7C%2018%20months-blue)
 ![Today](https://img.shields.io/badge/Today-Pay%20%240-orange)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
-
-<p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-ff6a3d?style=for-the-badge" alt="简体中文"></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-2f81f7?style=for-the-badge" alt="English"></a>
-</p>
 
 <p align="center">
   <a href="README.md">简体中文</a> · <b>English</b>
