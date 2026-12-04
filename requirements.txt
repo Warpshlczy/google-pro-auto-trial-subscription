@@ -1,0 +1,6 @@
+# Google AI Pro Trial Stacker · 运行依赖
+# frida 必须是 16.5.9，17.x 会被环境自检判失败
+frida==16.5.9
+
+# skill/auto_run.py 读 config.yaml
+PyYAML>=6.0

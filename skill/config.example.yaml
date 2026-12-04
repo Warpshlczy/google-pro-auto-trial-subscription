@@ -1,0 +1,32 @@
+# Google AI Pro Trial Stacker · 本地预配置
+# 放到 ~/.gptrial/config.yaml 并 chmod 600
+# 该文件含明文凭据，切勿提交到仓库或同步到云端
+
+vmos:
+  ak: ""                 # VMOS Access Key ID
+  sk: ""                 # VMOS Secret Access Key
+  pad_code: ""           # 实例编号，留空自动取第一台
+
+google:
+  email: ""
+  password: ""
+  "2fa": "off"           # off | totp
+  totp_secret: ""        # 开启 totp 时填 Base32 密钥
+
+card:
+  number: ""
+  exp: ""                # MM/YY，例如 06/31
+  cvv: ""
+  name: ""               # 与发卡行登记一致
+  address1: ""
+  city: ""
+  state: ""              # 美区填州缩写，日区填都道府县
+  zip: ""
+  country: ""            # US | JP
+
+region: "JP"             # JP | US，决定扫描哪些 SKU
+
+runtime:
+  auto_confirm: false    # true = 脚本代点两次订阅（需用户先明确同意）
+  bind_card: false       # true = 尝试自动填写付款方式（best-effort）
+  verify_attempts: 12    # 开通后核验 Google One 的轮询次数

@@ -1,0 +1,15 @@
+# 本机生成的绝对路径配置，含机器专属信息，不入库
+_env.local.bat
+_plan_a_lib/_env.local.bat
+
+# 运行时产物
+__pycache__/
+*.pyc
+_plan_a_lib/multiline-ultra-report/
+.venv/
+
+# 本地凭据：绝不提交
+skill/config.yaml
+.gptrial/
+config.yaml
+runs/
